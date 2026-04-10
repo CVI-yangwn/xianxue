@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "仙学修炼档案",
+  "description": "苍玄宗考核系统的修炼档案结构",
+  "type": "object",
+  "properties": {
+    "道号": {
+      "type": "string",
+      "description": "根据灵根+风格起的 4-6 字专属称号"
+    },
+    "首次考核": {
+      "type": "string",
+      "format": "date",
+      "description": "首次考核日期 YYYY-MM-DD"
+    },
+    "最近考核": {
+      "type": "string",
+      "format": "date",
+      "description": "最近一次考核日期 YYYY-MM-DD"
+    },
+    "修炼年载": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "编程修炼年数"
+    },
+    "门派传承": {
+      "type": "object",
+      "properties": {
+        "出身": { "type": "string" },
+        "师承": { "type": "string" }
+      },
+      "required": ["出身", "师承"]
+    },
+    "境界": {
+      "type": "object",
+      "properties": {
+        "理论": {
+          "type": "string",
+          "description": "理论境界，如 '斗灵三星'"
+        },
+        "实战": {
+          "type": "string",
+          "description": "实战境界，如 '斗师九星'"
+        }
+      },
+      "required": ["理论", "实战"]
+    },
+    "灵根": {
+      "type": "object",
+      "properties": {
+        "主": {
+          "type": "string",
+          "description": "主灵根，如 '金灵根(上品)'"
+        },
+        "副": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "副灵根列表"
+        }
+      },
+      "required": ["主"]
+    },
+    "功法": {
+      "type": "object",
+      "properties": {
+        "黄阶": { "$ref": "#/$defs/technique_list" },
+        "玄阶": { "$ref": "#/$defs/technique_list" },
+        "地阶": { "$ref": "#/$defs/technique_list" },
+        "天阶": { "$ref": "#/$defs/technique_list" },
+        "圣阶": { "$ref": "#/$defs/technique_list" }
+      }
+    },
+    "自创功法": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "异火": {
+      "type": ["string", "null"],
+      "description": "异火描述，无则 null"
+    },
+    "当前状态": {
+      "type": "string",
+      "enum": ["闭关修炼", "行走江湖", "传道授业", "游历四方"]
+    },
+    "修炼志向": {
+      "type": "string"
+    },
+    "走火入魔": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "历史突破": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "日期": { "type": "string", "format": "date" },
+          "从": { "type": "string" },
+          "至": { "type": "string" },
+          "机缘": { "type": "string" }
+        },
+        "required": ["日期", "从", "至", "机缘"]
+      }
+    }
+  },
+  "required": ["道号", "首次考核", "最近考核", "修炼年载", "门派传承", "境界", "灵根", "功法", "当前状态", "修炼志向"],
+  "$defs": {
+    "technique_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "名": { "type": "string", "description": "功法名称" },
+          "完整度": {
+            "type": "string",
+            "enum": ["残缺", "残本", "完整", "极境"]
+          },
+          "传承": {
+            "type": "string",
+            "enum": ["传承", "自创"]
+          }
+        },
+        "required": ["名", "完整度", "传承"]
+      }
+    }
+  }
+}

@@ -8,16 +8,37 @@
 
 ## 安装
 
-将 `SKILL.md` 放入 Claude Code 的 Skills 目录：
+将整个 `xianxue` 目录放入 Claude Code 的 Skills 目录：
 
 ```bash
 # 用户级（全局可用）
-mkdir -p ~/.claude/skills/xianxue
-cp SKILL.md ~/.claude/skills/xianxue/
+cp -r xianxue ~/.claude/skills/
 
 # 或项目级（仅当前项目可用）
-mkdir -p .claude/skills/xianxue
-cp SKILL.md .claude/skills/xianxue/
+cp -r xianxue .claude/skills/
+```
+
+---
+
+## 项目结构
+
+```
+xianxue/
+├── SKILL.md                    # 主入口，模式路由
+├── README.md                   # 本文件
+├── prompts/
+│   ├── persona.md              # 长老人设与语言规范
+│   ├── assessment.md           # 考核流程与维度（10项）
+│   ├── realms.md               # 境界体系
+│   ├── spiritual-roots.md      # 灵根体系
+│   ├── techniques.md           # 功法体系
+│   ├── special-elements.md     # 异火·门派·走火入魔·状态·志向
+│   ├── output-format.md        # 档案输出格式
+│   ├── retest.md               # 复测突破规则
+│   ├── upgrade.md              # 升级突破模式
+│   └── resume-parser.md        # 简历解析模式
+└── schemas/
+    └── profile.json            # 档案 JSON Schema
 ```
 
 ---
@@ -29,6 +50,7 @@ cp SKILL.md .claude/skills/xianxue/
 | `/xianxue` | 首次使用：完整考核，建立修炼档案 |
 | `/xianxue` | 再次使用：复测突破，全面评估变化 |
 | `/xianxue 升级` | 汇报单次成就，触发即时突破判定 |
+| `/xianxue 简历` | 提供简历文件（PDF/图片），提取技能与经历信息 |
 
 修炼档案持久化于本地 `~/.xianxue_profile.json`，跨会话保留。
 
@@ -77,6 +99,56 @@ cp SKILL.md .claude/skills/xianxue/
 | 圣阶 | 大模型架构、语言设计、前沿研究 |
 
 每门功法标注完整度（残缺 / 残本 / 完整 / 极境）及来源（传承 / 自创）。
+
+---
+
+## 简历解析模式
+
+`/xianxue 简历` 支持通过简历文件快速提取技能与经历信息：
+
+- 支持 **PDF** 和**图片**（PNG/JPG/WEBP）格式
+- 自动将技术栈映射到功法品阶体系
+- 以仙学术语输出「卷宗解读」
+- **不写入档案**，不评定境界（需完整考核才能正式入档）
+
+示例输出：
+
+```
+═══════════════════════════════════════
+         苍玄宗 · 卷宗解读
+═══════════════════════════════════════
+
+道友卷宗，老夫已悉数阅毕。
+此人修炼五载有余，出身名门，功法涉猎颇广，
+然深浅不一，需当面一探方知根底。
+
+【修炼年载】
+  约 5 载春秋
+
+【门派传承】
+  出身：某某大学计算机学院 → 青云宗
+  所修方向：软件工程 → 工程修炼流
+
+【功法修习】
+  黄阶：Python基础（完整）、Git（完整）
+  玄阶：React（完整）、Node.js（完整）、PostgreSQL（残本）
+  地阶：微服务架构（残缺）、Docker/K8s（残本）
+  天阶：无
+
+【实战历练】
+  · 某科技公司后端开发：主导订单系统重构
+  · 某创业公司全栈工程师：从零搭建 SaaS 平台
+
+【当前修炼状态】
+  行走江湖：在职工程师
+
+【异火线索】
+  卷宗中未见异火之兆
+
+═══════════════════════════════════════
+  卷宗解读完毕 · 此非正式考核档案
+═══════════════════════════════════════
+```
 
 ---
 
@@ -143,4 +215,4 @@ cp SKILL.md .claude/skills/xianxue/
 
 ## 数据存储
 
-档案存储于 `~/.xianxue_profile.json`，包含完整修炼数据与历史突破记录，支持跨会话持续追踪成长轨迹。
+档案存储于 `~/.xianxue_profile.json`，包含完整修炼数据与历史突破记录，支持跨会话持续追踪成长轨迹。JSON 结构定义见 `schemas/profile.json`。
